@@ -63,8 +63,9 @@ kbd { display: inline-block; min-width: 22px; padding: 0 5px; margin: 0 1px; bor
 .chip.dead.w { background: rgba(160,80,208,.35); color: #fff; border-color: #a050d0; }
 .chip.dead.e { background: rgba(42,112,224,.35); color: #fff; border-color: #2a70e0; }
 .chip.dead::before { content: "討 "; color: #ff7a6a; }
-.share { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-.share .btn { font-size: 15px; padding: 11px 8px; }
+/* ボタンの数に合わせて並べる（Web 版は 4 つで 2 列、アプリは「共有する」1 つで全幅） */
+.share { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.share .btn { flex: 1 1 calc(50% - 4px); font-size: 15px; padding: 11px 8px; }
 .share-x { background: #000; }
 .share-line { background: #06c755; }
 .share-fb { background: #1877f2; }
@@ -152,9 +153,6 @@ body.touch #minimap { width: 132px; height: 99px; right: 10px; bottom: auto; top
 .cont-note { min-height: 1.4em; margin: 6px 0; color: #ffb0a0; font-size: 13px; }
 .cont .btn.primary { margin-top: 4px; font-size: 20px; padding: 10px 26px; }
 #continue { background: rgba(10,5,2,.6); }
-/* アプリでは X / LINE / Facebook の代わりに Android の共有メニューを使う */
-body.native .share-x, body.native .share-line, body.native .share-fb { display: none; }
-body.native .share { grid-template-columns: 1fr; }
 
 /* 横画面のスマホ（高さが小さい）向けに詰める */
 @media (max-height: 500px) {
@@ -233,7 +231,6 @@ body.lang-en .chip.dead::before { content: "✕ "; }
 .store-link span { display: flex; flex-direction: column; text-align: left; line-height: 1.15; }
 .store-link small { font-size: 10px; color: #ccc; letter-spacing: .05em; }
 .store-link b { font-size: 15px; font-weight: 700; letter-spacing: .02em; }
-body.native .store-links { display: none; }
 @media (max-height: 500px) {
   .store-links { margin-top: 8px; }
   .store-link { padding: 4px 14px 4px 10px; }

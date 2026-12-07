@@ -1391,7 +1391,6 @@ function shareUrl() { return SHARE_URL; }
 // Android アプリ（Capacitor）で動いているか
 const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 const plugin = (name) => (NATIVE && window.Capacitor.Plugins ? window.Capacitor.Plugins[name] : null);
-if (NATIVE) document.body.classList.add('native');
 
 // web-only:start（SNS へのシェア。アプリ用のビルドでは取り除く）
 $('shareX').addEventListener('click', () => {
