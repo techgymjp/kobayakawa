@@ -5,7 +5,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const out = path.join(root, 'www');
 fs.rmSync(out, { recursive: true, force: true });
-for (const item of ['index.html', 'style.css', 'js']) {
+for (const item of ['index.html', 'style.css', 'js', 'lang']) {
   const src = path.join(root, item);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(out, item), { recursive: true });
 }
@@ -25,7 +25,9 @@ if (process.env.APP_BUILD === '1') {
   strip('index.html', /[ \t]*<!-- web-only[\s\S]*?<!-- \/web-only -->\n?/g);
   strip('js/game.js', /[ \t]*\/\/ web-only:start[\s\S]*?\/\/ web-only:end\n?/g);
   strip('js/i18n.js', /[ \t]*\/\/ web-only:start[\s\S]*?\/\/ web-only:end\n?/g);
-  for (const rel of ['index.html', 'js/game.js', 'js/i18n.js']) {
+  const langFiles = fs.readdirSync(path.join(out, 'lang')).map((f) => `lang/${f}`);
+  for (const rel of langFiles) strip(rel, /[ \t]*\/\/ web-only:start[\s\S]*?\/\/ web-only:end\n?/g);
+  for (const rel of ['index.html', 'js/game.js', 'js/i18n.js', ...langFiles]) {
     const text = fs.readFileSync(path.join(out, rel), 'utf8');
     if (/play\.google\.com|apps\.apple\.com|twitter\.com|line\.me|facebook\.com|web-only|hideLabels/.test(text)) {
       console.error(`${rel} に Web 版だけの部分が残っています`);

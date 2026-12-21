@@ -1,6 +1,8 @@
 'use strict';
 // 孤軍奮闘小早川 — ゲーム本体
 
+I18N.init(); // 表示言語を決める（lang/*.js を読み込んだあと）
+
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -889,7 +891,7 @@ function draw() {
   for (const l of LANDMARKS) {
     if (!inView(l.x, l.y, 100)) continue;
     const [x, y] = toS(l.x, l.y - (l.kind === 'mt' ? 0 : 50));
-    ctx.font = `${l.kind === 'mt' ? 700 : 500} ${l.kind === 'mt' ? 22 : 16}px "Shippori Mincho", serif`;
+    ctx.font = `${l.kind === 'mt' ? 700 : 500} ${l.kind === 'mt' ? 22 : 16}px ${I18N.font()}`;
     ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,250,235,0.55)';
     ctx.fillStyle = l.kind === 'rv' ? 'rgba(20,60,110,0.75)' : l.kind === 'rd' ? 'rgba(90,60,20,0.75)' : 'rgba(30,25,20,0.72)';
     const ln = mapLabel(l);
@@ -900,7 +902,7 @@ function draw() {
     if (!inView(f.x, f.y)) continue;
     const [x, y] = toS(f.x, f.y - f.t * 40);
     ctx.globalAlpha = 1 - f.t / 0.8;
-    ctx.font = `700 ${f.text.length > 2 ? 15 : 14}px "Shippori Mincho", serif`;
+    ctx.font = `700 ${f.text.length > 2 ? 15 : 14}px ${I18N.font()}`;
     ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,0.8)';
     ctx.strokeText(f.text, x, y); ctx.fillStyle = f.color; ctx.fillText(f.text, x, y);
   }
@@ -911,7 +913,7 @@ function draw() {
     if (!e.alive || !inView(e.x, e.y, 20)) continue;
     const [x, y] = toS(e.x, e.y - 74);
     const fs = u.boss ? 15 : 13;
-    ctx.font = `700 ${fs}px "Shippori Mincho", serif`;
+    ctx.font = `700 ${fs}px ${I18N.font()}`;
     const un = I18N.name(u);
     const w = ctx.measureText(un).width + 14;
     ctx.fillStyle = u.side === 'W' ? 'rgba(70,30,80,0.82)' : 'rgba(20,40,90,0.82)';
@@ -964,7 +966,7 @@ function drawPointer(toS) {
   ctx.fillStyle = best.side === 'W' ? 'rgba(190,120,230,0.9)' : 'rgba(110,160,255,0.9)';
   ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-8, -10); ctx.lineTo(-3, 0); ctx.lineTo(-8, 10); ctx.closePath(); ctx.fill();
   ctx.restore();
-  ctx.font = '700 12px "Shippori Mincho", serif';
+  ctx.font = `700 12px ${I18N.font()}`;
   ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(0,0,0,0.8)'; ctx.lineWidth = 3;
   const lx = ax - Math.cos(a) * 34, ly = ay - Math.sin(a) * 22;
   const label = `${I18N.name(best)} ${Math.round(bd / 10) * 10}m`;
@@ -1229,7 +1231,7 @@ function drawGeneral(e) {
   const fx0 = x - f * 6 - (f > 0 ? fw : 0);
   ctx.fillRect(fx0, y - 70, fw, fh);
   ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 0.6; ctx.strokeRect(fx0, y - 70, fw, fh);
-  ctx.fillStyle = u.fg; ctx.font = '700 11px "Shippori Mincho", serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = u.fg; ctx.font = `700 11px ${I18N.font()}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(u.k, fx0 + fw / 2, y - 60);
   // 体
   ctx.fillStyle = white ? '#fff' : e.armor;
@@ -1423,7 +1425,7 @@ function updateMuteLabel() { $('btnMute').textContent = t(Sfx.muted ? 'sound.off
 // 言語を切り替えたら、HTML に書いていない文言も書き換える
 function applyLang() { I18N.apply(); updateShareLabel(); updateMuteLabel(); }
 I18N.onChange(() => { updateShareLabel(); updateMuteLabel(); });
-document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => I18N.setLang(b.dataset.lang)));
+$('langSel').addEventListener('change', (e) => I18N.setLang(e.target.value));
 applyLang();
 $('btnStart').addEventListener('click', startGame);
 // 「再び出陣」の前に毎回、全画面広告を出す（Android アプリのみ）
