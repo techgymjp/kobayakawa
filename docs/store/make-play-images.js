@@ -1,5 +1,5 @@
 // Google Play の 15 言語ストア画像（スクリーンショット 6 枚＋フィーチャーグラフィック）を作る
-// 言語ごとに、元のスクリーンショット（docs/store/ja-*.png / en-*.png）の上にキャプションの帯を付ける
+// 言語ごとに、その言語のゲーム画面（docs/store/shots/<言語>/）の上にキャプションの帯を付ける
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 // 使い方: node docs/store/make-play-images.js [言語コード...]（キャプションとタイトルは docs/store/play/captions.json）
@@ -23,7 +23,7 @@ const fontOf = (l) => FONT[l] || '"Noto Serif"';
 const FONTS_CSS = 'https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700;800&family=Noto+Serif+JP:wght@700&family=Shippori+Mincho:wght@700;800&family=Yuji+Syuku&family=Noto+Serif+TC:wght@700&family=Noto+Serif+KR:wght@700&family=Noto+Serif+Thai:wght@700&family=Noto+Naskh+Arabic:wght@700&display=block';
 
 function shotHtml(l, d, i) {
-  const img = dataUrl(path.join(STORE, `${d.src}-${SHOTS[i]}.png`));
+  const img = dataUrl(path.join(STORE, 'shots', d.src, `${SHOTS[i]}.png`)); // その言語のゲーム画面（shoot-game.js で撮る）
   return `<!doctype html><html lang="${l}" dir="${d.rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><link href="${FONTS_CSS}" rel="stylesheet"><style>
   html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#140a06}
   .blur{position:absolute;inset:0;background:url(${img}) center/cover;filter:blur(30px) brightness(.35)}
