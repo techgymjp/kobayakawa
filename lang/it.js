@@ -53,7 +53,7 @@ I18N.add('it', {
     'res.ieyasuDead': 'Abbattuto (ma la battaglia è continuata)', 'res.ieyasuAlive': 'Vivo',
     'res.placeDead': 'Caduto {p}', 'res.placeClear': 'Solo, in piedi, nei campi di Sekigahara',
     'res.rank': '— {r} —',
-    'res.retry': 'Di nuovo in sella', 'res.title': 'Titolo',
+    'res.retry': 'Di nuovo in sella', 'res.title': 'Menu iniziale',
     'share.x': 'Condividi su 𝕏', 'share.line': 'Invia con LINE', 'share.fb': 'Facebook',
     'share.native': 'Condividi', 'share.copy': 'Copia il risultato', 'share.copied': 'Copiato!', 'share.prompt': 'Copia questo testo',
     'share.head': 'SAMURAI SOLITARIO: SEKIGAHARA',

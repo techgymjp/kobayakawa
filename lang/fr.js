@@ -53,7 +53,7 @@ I18N.add('fr', {
     'res.ieyasuDead': 'Abattu (mais la bataille a continué)', 'res.ieyasuAlive': 'En vie',
     'res.placeDead': 'Tombé {p}', 'res.placeClear': 'Seul debout dans les plaines de Sekigahara',
     'res.rank': '— {r} —',
-    'res.retry': 'Repartir au combat', 'res.title': 'Titre',
+    'res.retry': 'Repartir au combat', 'res.title': 'Accueil',
     'share.x': 'Partager sur 𝕏', 'share.line': 'Envoyer via LINE', 'share.fb': 'Facebook',
     'share.native': 'Partager', 'share.copy': 'Copier le résultat', 'share.copied': 'Copié !', 'share.prompt': 'Copiez ce texte',
     'share.head': 'SAMOURAÏ SEUL : SEKIGAHARA',

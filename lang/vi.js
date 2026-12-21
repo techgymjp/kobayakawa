@@ -53,7 +53,7 @@ I18N.add('vi', {
     'res.ieyasuDead': 'Đã hạ (nhưng trận chiến vẫn tiếp diễn)', 'res.ieyasuAlive': 'Còn sống',
     'res.placeDead': 'Tử trận {p}', 'res.placeClear': 'Đứng một mình giữa cánh đồng Sekigahara',
     'res.rank': '— {r} —',
-    'res.retry': 'Xuất trận lần nữa', 'res.title': 'Danh hiệu',
+    'res.retry': 'Xuất trận lần nữa', 'res.title': 'Trang chủ',
     'share.x': 'Chia sẻ lên 𝕏', 'share.line': 'Gửi qua LINE', 'share.fb': 'Facebook',
     'share.native': 'Chia sẻ', 'share.copy': 'Sao chép kết quả', 'share.copied': 'Đã sao chép!', 'share.prompt': 'Hãy sao chép đoạn này',
     'share.head': 'SAMURAI ĐƠN ĐỘC: SEKIGAHARA',

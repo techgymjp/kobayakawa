@@ -236,3 +236,6 @@ body.lang-other .chip.dead::before { content: "✕ "; }
   .store-link { padding: 4px 14px 4px 10px; }
   .store-link b { font-size: 13px; }
 }
+
+/* 日本語以外：見出しの字間を詰め、書体を言語に合った明朝にする */
+body.lang-other .panel h2 { font-family: var(--mincho); font-weight: 800; letter-spacing: .02em; }

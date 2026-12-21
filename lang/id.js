@@ -53,7 +53,7 @@ I18N.add('id', {
     'res.ieyasuDead': 'Tumbang (namun perang berlanjut)', 'res.ieyasuAlive': 'Hidup',
     'res.placeDead': 'Gugur {p}', 'res.placeClear': 'Berdiri sendirian di padang Sekigahara',
     'res.rank': '— {r} —',
-    'res.retry': 'Maju Lagi', 'res.title': 'Gelar',
+    'res.retry': 'Maju Lagi', 'res.title': 'Menu Awal',
     'share.x': 'Bagikan di 𝕏', 'share.line': 'Kirim via LINE', 'share.fb': 'Facebook',
     'share.native': 'Bagikan', 'share.copy': 'Salin hasil', 'share.copied': 'Tersalin!', 'share.prompt': 'Salin teks ini',
     'share.head': 'SAMURAI SENDIRIAN: SEKIGAHARA',

@@ -53,7 +53,7 @@ I18N.add('de', {
     'res.ieyasuDead': 'Gefallen (doch die Schlacht ging weiter)', 'res.ieyasuAlive': 'Am Leben',
     'res.placeDead': 'Gefallen: {p}', 'res.placeClear': 'Allein aufrecht auf den Feldern von Sekigahara',
     'res.rank': '— {r} —',
-    'res.retry': 'Erneut aufsitzen', 'res.title': 'Titelbild',
+    'res.retry': 'Erneut aufsitzen', 'res.title': 'Startbild',
     'share.x': 'Auf 𝕏 teilen', 'share.line': 'Per LINE senden', 'share.fb': 'Facebook',
     'share.native': 'Teilen', 'share.copy': 'Ergebnis kopieren', 'share.copied': 'Kopiert!', 'share.prompt': 'Diesen Text kopieren',
     'share.head': 'EINSAMER SAMURAI: SEKIGAHARA',

@@ -53,7 +53,7 @@ I18N.add('ar', {
     'res.ieyasuDead': 'صُرع (لكن المعركة استمرت)', 'res.ieyasuAlive': 'على قيد الحياة',
     'res.placeDead': 'سقط {p}', 'res.placeClear': 'واقفًا وحده في ساحات سيكيغاهارا',
     'res.rank': '— {r} —',
-    'res.retry': 'انطلق مجددًا', 'res.title': 'اللقب',
+    'res.retry': 'انطلق مجددًا', 'res.title': 'الشاشة الرئيسية',
     'share.x': 'شارك على 𝕏', 'share.line': 'أرسل عبر LINE', 'share.fb': 'Facebook',
     'share.native': 'مشاركة', 'share.copy': 'انسخ النتيجة', 'share.copied': 'تم النسخ!', 'share.prompt': 'انسخ هذا النص',
     'share.head': 'الساموراي الوحيد: سيكيغاهارا',
