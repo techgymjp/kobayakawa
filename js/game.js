@@ -1387,7 +1387,7 @@ function showResult(clear) {
   show('result', true);
 }
 
-const SHARE_URL = 'https://techgym.jp/column/claude-code-game-kobayakawa/';
+const SHARE_URL = 'https://techgymjp.github.io/kobayakawa/';
 function shareUrl() { return SHARE_URL; }
 
 // Android アプリ（Capacitor）で動いているか

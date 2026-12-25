@@ -63,7 +63,7 @@ I18N.add('tr', {
     'share.stats': 'Öldürülen generaller {n}/{t} · Biçilen askerler {s} · Savaş süresi {time}',
     'share.ieyasu': 'Ieyasu\'yu öldürdü, ama savaş sürdü.',
     'share.rank': 'Unvan: {r}',
-    'share.tags': '#YalnızSamuray #Sekigahara',
+    'share.tags': '#YalnızSamuray #Sekigahara #techgym',
 
     'ev.0': 'Öğle vakti, 21 Ekim 1600 — Matsuo Dağı, Sekigahara',
     'ev.1': 'Kobayakawa Hideaki, Doğu Ordusu\'na geçmeye karar verir—',

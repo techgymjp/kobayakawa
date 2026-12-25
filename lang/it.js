@@ -63,7 +63,7 @@ I18N.add('it', {
     'share.stats': 'Generali abbattuti {n}/{t} · Soldati falciati {s} · In battaglia {time}',
     'share.ieyasu': 'Ha abbattuto Ieyasu, ma la battaglia è continuata.',
     'share.rank': 'Titolo: {r}',
-    'share.tags': '#SamuraiSolitario #Sekigahara',
+    'share.tags': '#SamuraiSolitario #Sekigahara #techgym',
 
     'ev.0': 'Mezzogiorno, 21 ottobre 1600 — Monte Matsuo, Sekigahara',
     'ev.1': 'Kobayakawa Hideaki decide di passare all’Armata dell’Est—',

@@ -63,7 +63,7 @@ I18N.add('en', {
     'share.stats': 'Generals slain {n}/{t} · Soldiers cut down {s} · Fought {time}',
     'share.ieyasu': 'Slew Ieyasu, yet the battle went on.',
     'share.rank': 'Rank: {r}',
-    'share.tags': '#KobayakawaLoneSamurai #Sekigahara',
+    'share.tags': '#KobayakawaLoneSamurai #Sekigahara #techgym',
 
     'ev.0': 'Noon, October 21, 1600 — Mt. Matsuo, Sekigahara',
     'ev.1': 'Kobayakawa Hideaki resolves to defect to the Eastern Army—',

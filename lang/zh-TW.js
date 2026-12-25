@@ -63,7 +63,7 @@ I18N.add('zh-TW', {
     'share.stats': '討取武將 {n}/{t}・斬殺士兵 {s}・奮戰 {time}',
     'share.ieyasu': '雖討取家康，戰事仍未結束。',
     'share.rank': '稱號【{r}】',
-    'share.tags': '#孤軍奮戰小早川 #關原之戰',
+    'share.tags': '#孤軍奮戰小早川 #關原之戰 #techgym',
 
     'ev.0': '1600年10月21日　正午　關原・松尾山',
     'ev.1': '小早川秀秋，決意倒戈東軍——',

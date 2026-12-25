@@ -63,7 +63,7 @@ I18N.add('pt', {
     'share.stats': 'Generais abatidos {n}/{t} · Soldados derrubados {s} · Lutou {time}',
     'share.ieyasu': 'Abateu Ieyasu, mas a batalha continuou.',
     'share.rank': 'Título: {r}',
-    'share.tags': '#SamuraiSolitário #Sekigahara',
+    'share.tags': '#SamuraiSolitário #Sekigahara #techgym',
 
     'ev.0': 'Meio-dia, 21 de outubro de 1600 — Monte Matsuo, Sekigahara',
     'ev.1': 'Kobayakawa Hideaki decide passar para o Exército do Leste—',

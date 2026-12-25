@@ -10,7 +10,9 @@
 
 ## 遊び方
 
-`index.html` をブラウザで開くだけで遊べます（Web 版はビルド不要）。Vercel では `vercel.json` の設定で `npm run build` の結果（`www/`）を公開します。
+Web 版：https://techgymjp.github.io/kobayakawa/
+
+`index.html` をブラウザで開くだけで遊べます（Web 版はビルド不要）。GitHub Pages には `.github/workflows/pages.yml` が `npm run build` の結果（`www/`）を公開します。以前の Vercel 版（`vercel.json`）は、Google Play・AdMob に登録済みの URL のため残しています。
 
 | 操作 | PC | スマホ |
 | --- | --- | --- |

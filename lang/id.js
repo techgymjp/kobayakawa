@@ -63,7 +63,7 @@ I18N.add('id', {
     'share.stats': 'Panglima ditumbangkan {n}/{t} · Prajurit ditebas {s} · Bertempur {time}',
     'share.ieyasu': 'Ieyasu tumbang, namun perang berlanjut.',
     'share.rank': 'Gelar: {r}',
-    'share.tags': '#SamuraiSendirian #Sekigahara',
+    'share.tags': '#SamuraiSendirian #Sekigahara #techgym',
 
     'ev.0': 'Tengah hari, 21 Oktober 1600 — Gunung Matsuo, Sekigahara',
     'ev.1': 'Kobayakawa Hideaki memutuskan membelot ke Pasukan Timur—',

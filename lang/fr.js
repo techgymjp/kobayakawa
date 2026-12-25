@@ -63,7 +63,7 @@ I18N.add('fr', {
     'share.stats': 'Généraux abattus {n}/{t} · Soldats fauchés {s} · Combat {time}',
     'share.ieyasu': 'Ieyasu abattu, mais la bataille a continué.',
     'share.rank': 'Rang : {r}',
-    'share.tags': '#SamouraïSeul #Sekigahara',
+    'share.tags': '#SamouraïSeul #Sekigahara #techgym',
 
     'ev.0': 'Midi, 21 octobre 1600 — Mont Matsuo, Sekigahara',
     'ev.1': 'Kobayakawa Hideaki résout de passer à l’armée de l’Est—',

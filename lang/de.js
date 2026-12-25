@@ -63,7 +63,7 @@ I18N.add('de', {
     'share.stats': 'Generäle besiegt {n}/{t} · Soldaten niedergestreckt {s} · Kampfdauer {time}',
     'share.ieyasu': 'Ieyasu besiegt – doch die Schlacht ging weiter.',
     'share.rank': 'Rang: {r}',
-    'share.tags': '#EinsamerSamurai #Sekigahara',
+    'share.tags': '#EinsamerSamurai #Sekigahara #techgym',
 
     'ev.0': 'Mittag, 21. Oktober 1600 — Berg Matsuo, Sekigahara',
     'ev.1': 'Kobayakawa Hideaki beschließt, zur Ostarmee überzulaufen—',

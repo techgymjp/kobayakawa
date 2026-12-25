@@ -63,7 +63,7 @@ I18N.add('vi', {
     'share.stats': 'Tướng đã hạ {n}/{t} · Lính đã chém {s} · Chiến đấu {time}',
     'share.ieyasu': 'Đã hạ Ieyasu, nhưng trận chiến vẫn tiếp diễn.',
     'share.rank': 'Danh hiệu: {r}',
-    'share.tags': '#SamuraiĐơnĐộc #Sekigahara',
+    'share.tags': '#SamuraiĐơnĐộc #Sekigahara #techgym',
 
     'ev.0': 'Giữa trưa, ngày 21 tháng 10 năm 1600 — núi Matsuo, Sekigahara',
     'ev.1': 'Kobayakawa Hideaki quyết định trở giáo theo Đông quân—',
