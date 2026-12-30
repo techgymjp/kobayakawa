@@ -9,6 +9,8 @@ for (const item of ['index.html', 'style.css', 'js', 'lang']) {
   const src = path.join(root, item);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(out, item), { recursive: true });
 }
+// SNS でシェアしたときの画像（Web 版だけ。アプリには入れない）
+if (process.env.APP_BUILD !== '1') fs.copyFileSync(path.join(root, 'ogp.jpg'), path.join(out, 'ogp.jpg'));
 // アプリ（Android / iOS）に同梱するときは、Web 版だけの部分（ストアへのリンク、SNS へのシェア、撮影用のフック）を取り除く。
 // iOS の審査では、アプリの中で隠しているだけの機能は「審査中に隠した機能」（Guideline 5.6）と見なされるため、最初から入れない
 if (process.env.APP_BUILD === '1') {
