@@ -134,28 +134,56 @@ const Ads = (() => {
     });
   }
 
-  // 同意した内容をあとから変更するための Google のフォームを開く
-  // ポーズ中だけ画面下にバナーを出す
-  let bannerWanted = false, bannerShown = false;
-  async function showBanner() {
-    bannerWanted = true;
-    if (!AdMob || !ids.banner || bannerShown || showing) return;
-    await initDone;
-    if (!ready || !bannerWanted) return;
-    bannerShown = true;
-    try {
-      await AdMob.showBanner({ adId: ids.banner, adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: 0, isTesting: testing });
-    } catch (e) { bannerShown = false; return; }
-    // 読み込み中にポーズが解除されていたら消す
-    if (!bannerWanted) { bannerShown = true; hideBanner(); }
+  // ポーズ中だけ画面下にバナーを出す。
+  // AdMob のポリシー「コンテンツに重なる広告」への対応：
+  // ・バナーを出すときは、画面下にバナーの高さぶんの帯（#adSlot）を空け、ゲームの画面（操作ボタン・一時停止の画面）をその上に収める
+  // ・バナーの表示と削除は 1 つずつ順に行い、終わるたびに「出したいか」と「出ているか」を突き合わせる。
+  //   ポーズの切り替えを素早く繰り返しても、バナーが二重に出たり、プレイ中に残ったりしない
+  let bannerWanted = false, bannerOn = false, bannerBusy = null;
+  function reserveBanner(h) {
+    let slot = document.getElementById('adSlot');
+    if (!slot) { slot = document.createElement('div'); slot.id = 'adSlot'; slot.setAttribute('aria-hidden', 'true'); document.body.appendChild(slot); }
+    document.documentElement.style.setProperty('--ad-h', (h > 0 ? Math.ceil(h) : 0) + 'px');
+    document.body.classList.toggle('ad-banner', h > 0);
   }
-  function hideBanner() {
-    bannerWanted = false;
-    if (!AdMob || !bannerShown) return;
-    bannerShown = false;
-    AdMob.removeBanner().catch(() => {});
+  function syncBanner() {
+    if (!AdMob) return Promise.resolve();
+    if (bannerBusy) return bannerBusy;
+    bannerBusy = (async () => {
+      await initDone;
+      for (;;) {
+        if (bannerWanted && !bannerOn && ready && !showing && !document.hidden) {
+          // 読み込み前から、アンカー型アダプティブバナーの最大の高さ（90）で帯を空けておく。実際の高さが分かったら合わせる
+          reserveBanner(90);
+          try {
+            await AdMob.showBanner({ adId: ids.banner, adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: 0, isTesting: testing });
+            bannerOn = true;
+          } catch (e) { bannerWanted = false; reserveBanner(0); return; }
+        } else if (!bannerWanted && bannerOn) {
+          try { await AdMob.removeBanner(); } catch (e) { /* 出ていなければそのまま */ }
+          bannerOn = false;
+          reserveBanner(0);
+        } else return;
+      }
+    })().finally(() => {
+      bannerBusy = null;
+      if (bannerWanted !== bannerOn && ready && !showing && !document.hidden) syncBanner();
+    });
+    return bannerBusy;
   }
+  if (AdMob) {
+    // 実際の高さが分かったら帯の高さを合わせる（削除のときに届く高さ 0 は無視し、帯は削除が終わってから閉じる）
+    AdMob.addListener('bannerAdSizeChanged', (info) => {
+      const h = (info && info.height) || 0;
+      if (bannerWanted && h > 0 && (bannerOn || bannerBusy)) reserveBanner(h);
+    });
+    // アプリが裏に回っている間はバナーを頼まない。表に戻ったら、出したいかどうかに合わせ直す
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncBanner(); });
+  }
+  function showBanner() { bannerWanted = true; return syncBanner(); }
+  function hideBanner() { bannerWanted = false; return syncBanner(); }
 
+  // 同意した内容をあとから変更するための Google のフォームを開く
   function showPrivacyOptions() {
     if (!AdMob) return Promise.resolve();
     return AdMob.showPrivacyOptionsForm().catch(() => {});

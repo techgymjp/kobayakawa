@@ -1334,7 +1334,7 @@ function show(id, on) { $(id).classList.toggle('hidden', !on); }
 function startGame() {
   Sfx.init();
   newGame();
-  show('title', false); show('result', false); show('pause', false); show('continue', false); show('hud', true);
+  show('title', false); show('result', false); show('pause', false); show('continue', false); show('hud', true); Ads.hideBanner();
   document.body.classList.add('playing');
 }
 

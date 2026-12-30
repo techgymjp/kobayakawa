@@ -239,3 +239,9 @@ body.lang-other .chip.dead::before { content: "✕ "; }
 
 /* 日本語以外：見出しの字間を詰め、書体を言語に合った明朝にする */
 body.lang-other .panel h2 { font-family: var(--mincho); font-weight: 800; letter-spacing: .02em; }
+
+/* ポーズ中のバナー広告（アプリのみ）。画面下にバナー専用の帯を空け、ゲームの画面をその上に収めて、広告がゲームに重ならないようにする */
+#adSlot { display: none; position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--ad-h, 0px) + env(safe-area-inset-bottom, 0px)); background: #0d0704; z-index: 60; }
+body.ad-banner #adSlot { display: block; }
+body.ad-banner #pause, body.ad-banner #hud { bottom: calc(var(--ad-h, 0px) + env(safe-area-inset-bottom, 0px)); }
+body.ad-banner #msgs { display: none; }
